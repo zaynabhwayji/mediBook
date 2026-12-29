@@ -1,36 +1,195 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# MediBook – Frontend
 
-## Getting Started
+The frontend of **MediBook**, a clinic appointment management system built with Next.js and React.
 
-First, run the development server:
+It provides separate dashboards and interfaces for administrators, doctors, and patients, allowing users to manage appointments and interact with clinic services.
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- JavaScript
+- Tailwind CSS
+- Lucide React
+- REST API Integration
+- JWT Authentication via HTTP-only Cookies
+
+## Features
+
+### Authentication
+- User login and registration.
+- Authentication state management.
+- Protected dashboard routes.
+- Role-based redirection.
+- Logout functionality.
+
+### Admin Dashboard
+- Dashboard statistics.
+- Manage doctors.
+- Manage users.
+- View and manage appointments.
+- Access administrative features.
+
+### Doctor Dashboard
+- View personal dashboard statistics.
+- View upcoming appointments.
+- Manage appointment requests.
+- Confirm or reject appointments.
+- Complete appointments.
+- Manage patient visit notes.
+
+### Patient Dashboard
+- View personal dashboard statistics.
+- Browse doctors.
+- View doctor profiles.
+- Book appointments.
+- View upcoming appointments.
+- Access appointment history.
+- Cancel eligible appointments.
+
+### User Experience
+- Responsive interface.
+- Loading states.
+- Error handling.
+- Custom not-found page.
+- Role-based navigation.
+- Reusable UI components.
+
+## Project Structure
+
+```text
+medibook/
+│
+├── src/
+│   ├── app/
+│   │   ├── (auth)/
+│   │   │   ├── login/
+│   │   │   └── register/
+│   │   │
+│   │   ├── (dashboard)/
+│   │   │   ├── admin/
+│   │   │   ├── doctor/
+│   │   │   ├── patient/
+│   │   │   ├── appointments/
+│   │   │   └── layout.js
+│   │   │
+│   │   ├── doctors/
+│   │   │   └── [id]/
+│   │   │
+│   │   ├── error.js
+│   │   ├── loading.js
+│   │   ├── not-found.js
+│   │   ├── layout.js
+│   │   └── page.js
+│   │
+│   ├── components/
+│   │   ├── dashboard/
+│   │   └── ...
+│   │
+│   └── lib/
+│       └── api.js
+│
+├── public/
+├── package.json
+└── next.config.mjs
+```
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_FRONTEND_REPOSITORY_URL
+cd medibook
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create `.env.local` in the project root.
+
+Example:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+```
+
+Make sure the variable name matches the API configuration in `src/lib/api.js`.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```text
+http://localhost:3001
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If your Next.js development script uses the default port, open `http://localhost:3000` instead.
 
-## Learn More
+## Production Build
 
-To learn more about Next.js, take a look at the following resources:
+Check the production build:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Start the production server:
 
-## Deploy on Vercel
+```bash
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Authentication
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The frontend communicates with the Express backend using HTTP requests.
+
+Authentication uses JWT stored in an HTTP-only cookie.
+
+API requests that require authentication must include credentials:
+
+```javascript
+credentials: "include"
+```
+
+The frontend uses the authenticated user's role to display the appropriate dashboard and navigation.
+
+**Important:** Frontend route protection improves the user experience, but the backend must enforce actual authorization.
+
+## Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Home page |
+| `/login` | User login |
+| `/register` | Patient registration |
+| `/admin` | Admin dashboard |
+| `/doctor` | Doctor dashboard |
+| `/patient` | Patient dashboard |
+| `/appointments` | Appointment management |
+| `/doctors/[id]` | Doctor profile |
+
+## Deployment
+
+The frontend is intended to be deployed using Vercel.
+
+Before deployment:
+
+1. Configure the production backend API URL.
+2. Configure the backend CORS origin.
+3. Verify authentication cookie settings.
+4. Add the required environment variables in Vercel.
+5. Test login, logout, and protected routes in production.
+
+## Author
+
+**MediBook – Clinic Appointment System**
