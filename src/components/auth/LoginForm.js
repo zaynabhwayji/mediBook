@@ -65,7 +65,7 @@ export default function LoginForm() {
       // The JWT is stored in an httpOnly cookie by the backend.
       // data.user contains the authenticated user's information.
       const destination = getDashboardRoute(data.user.role);
-      router.replace(destination);
+      window.location.href = destination;
 
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
