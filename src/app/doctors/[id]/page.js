@@ -99,12 +99,18 @@ export default function DoctorDetailsPage() {
 
     if (loading) {
         return (
-            <>
 
-                <div className="flex min-h-[60vh] items-center justify-center">
-                    <Loader2 className="animate-spin text-[#087F8C]" size={32} />
-                </div>
-            </>
+        <div className="flex min-h-screen w-full flex-col items-center justify-center gap-4 bg-white">
+            <Loader2
+                size={42}
+                strokeWidth={2.5}
+                className="animate-spin text-[#087F8C]"
+            />
+            <p className="text-sm font-medium text-slate-500">
+                Loading doctor profile...
+            </p>
+        </div>
+        
         );
     }
 
